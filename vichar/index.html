@@ -125,9 +125,19 @@ form.add button{background:#0f4c5c;color:#fff;border-radius:12px;min-height:46px
 .about ol{margin:6px 0 0;padding-left:22px}
 .about .copy{text-align:center;color:var(--mute);font-size:15px;margin-top:22px}
 .about .copy b{display:block;color:var(--ink);font-size:17px}
+.src{font-size:13px;color:var(--mute);margin-top:6px;font-style:italic}
+.def{margin:6px 20px 8px;padding:12px 14px;border-radius:14px;background:var(--card);border-left:4px solid var(--acc)}
+.def b{display:block;font-size:14px;color:var(--acc)}
+.def p{margin:2px 0 0}
+.sheet .src{padding:0 20px;font-size:14px}
+.blist{display:grid;gap:8px;margin:0 0 12px}
+.blist button{text-align:left;background:var(--card);border-radius:12px;padding:10px 14px;min-height:44px;font-size:15px;display:flex;justify-content:space-between;gap:8px;border:2px solid transparent}
+.blist button[aria-pressed=true]{border-color:var(--brand)}
+.blist span{color:var(--mute);flex:none}
 </style>
 
 <script src="ideas.js"></script>
+<script src="ideas2.js"></script>
 <script>
 {
 const ICON_BOOK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
@@ -142,15 +152,18 @@ const CATS={
  health:{c:'#2d6a4f',n:{mr:'आरोग्य',hi:'स्वास्थ्य',en:'Health'}},
  money:{c:'#875700',n:{mr:'पैसा',hi:'पैसा',en:'Money'}},
  talk:{c:'#6b2d5c',n:{mr:'संवाद',hi:'संवाद',en:'Communication'}},
+ influence:{c:'#b4441c',n:{mr:'प्रभाव तंत्र',hi:'प्रभाव के तरीके',en:'Influence'}},
+ psych:{c:'#1f5f8b',n:{mr:'मानसशास्त्र',hi:'मनोविज्ञान',en:'Psychology'}},
+ people:{c:'#4b5a1e',n:{mr:'लोकव्यवहार',hi:'लोक-व्यवहार',en:'People skills'}},
  mine:{c:'#ff6b4a',n:{mr:'माझे विचार',hi:'मेरे विचार',en:'My ideas'}}
 };
 
 IDEAS.sort((a,b)=>Object.keys(CATS).indexOf(a.c)-Object.keys(CATS).indexOf(b.c));
 
 const T={
- mr:{name:'विचार',home:'आज',explore:'शोधा',stash:'संग्रह',about:'माहिती',today:'आजचा विचार',all:'सर्व विचार',read:(n,t)=>`${t} पैकी ${n} विचार वाचले`,search:'विचार शोधा…',allCats:'सर्व',saved:'जतन केलेले',mine:'माझे विचार',add:'नवीन विचार जोडा',titleP:'शीर्षक',textP:'तुमचा विचार लिहा',saveBtn:'जतन करा',save:'जतन',unsave:'जतन केले',copy:'कॉपी',copied:'कॉपी झाले',emptySaved:'अजून काहीही जतन केलेले नाही. कोणत्याही विचारावर "जतन" दाबा.',emptyMine:'तुमचा पहिला विचार वर लिहा.',none:'काहीही सापडले नाही.',del:'काढा',deleted:'विचार काढला',next:'पुढे',prev:'मागे',close:'बंद',more:'पूर्ण वाचा',aboutH:'ॲपविषयी',aboutP:'विचार हे स्वयं-विकासाचे आणि सामान्य ज्ञानाचे छोटे, सहज वाचता येणारे विचार देणारे ॲप आहे. रोज एक विचार वाचा, आवडलेले जतन करा आणि स्वतःचे विचार लिहून ठेवा. तुमचे जतन केलेले विचार फक्त याच उपकरणावर राहतात.',instH:'आयफोनवर ॲप म्हणून जोडा',inst:['हे पान Safari मध्ये उघडा.','खालील शेअर बटण दाबा.','"Add to Home Screen" निवडा आणि "Add" दाबा.'],ver:'आवृत्ती 1.0',rights:'सर्व हक्क राखीव.',by:'निर्माते'},
- hi:{name:'विचार',home:'आज',explore:'खोजें',stash:'संग्रह',about:'जानकारी',today:'आज का विचार',all:'सभी विचार',read:(n,t)=>`${t} में से ${n} विचार पढ़े`,search:'विचार खोजें…',allCats:'सभी',saved:'सहेजे गए',mine:'मेरे विचार',add:'नया विचार जोड़ें',titleP:'शीर्षक',textP:'अपना विचार लिखें',saveBtn:'सहेजें',save:'सहेजें',unsave:'सहेजा गया',copy:'कॉपी',copied:'कॉपी हो गया',emptySaved:'अभी कुछ सहेजा नहीं गया। किसी भी विचार पर "सहेजें" दबाएँ।',emptyMine:'अपना पहला विचार ऊपर लिखें।',none:'कुछ नहीं मिला।',del:'हटाएँ',deleted:'विचार हटाया गया',next:'आगे',prev:'पीछे',close:'बंद',more:'पूरा पढ़ें',aboutH:'ऐप के बारे में',aboutP:'विचार आत्म-विकास और सामान्य ज्ञान के छोटे, आसानी से पढ़े जाने वाले विचार देने वाला ऐप है। रोज़ एक विचार पढ़िए, पसंद आए विचार सहेजिए और अपने विचार लिखकर रखिए। आपके सहेजे गए विचार सिर्फ़ इसी डिवाइस पर रहते हैं।',instH:'आईफ़ोन पर ऐप की तरह जोड़ें',inst:['यह पेज Safari में खोलें।','नीचे शेयर बटन दबाएँ।','"Add to Home Screen" चुनें और "Add" दबाएँ।'],ver:'संस्करण 1.0',rights:'सर्वाधिकार सुरक्षित।',by:'निर्माता'},
- en:{name:'Vichar',home:'Today',explore:'Explore',stash:'Stash',about:'About',today:'Idea of the day',all:'All ideas',read:(n,t)=>`${n} of ${t} ideas read`,search:'Search ideas…',allCats:'All',saved:'Saved',mine:'My ideas',add:'Add an idea',titleP:'Title',textP:'Write your idea',saveBtn:'Save',save:'Save',unsave:'Saved',copy:'Copy',copied:'Copied',emptySaved:'Nothing saved yet. Tap "Save" on any idea.',emptyMine:'Write your first idea above.',none:'No ideas found.',del:'Delete',deleted:'Idea deleted',next:'Next',prev:'Previous',close:'Close',more:'Read',aboutH:'About the app',aboutP:'Vichar gives you short, easy-to-read ideas on self-improvement and general knowledge. Read one idea a day, save the ones you like and keep your own notes. Your saved ideas stay on this device only.',instH:'Add it to your iPhone',inst:['Open this page in Safari.','Tap the Share button at the bottom.','Choose "Add to Home Screen", then tap "Add".'],ver:'Version 1.0',rights:'All rights reserved.',by:'Created by'}
+ mr:{name:'विचार',home:'आज',explore:'शोधा',stash:'संग्रह',about:'माहिती',today:'आजचा विचार',all:'सर्व विचार',read:(n,t)=>`${t} पैकी ${n} विचार वाचले`,search:'विचार शोधा…',allCats:'सर्व',saved:'जतन केलेले',mine:'माझे विचार',add:'नवीन विचार जोडा',titleP:'शीर्षक',textP:'तुमचा विचार लिहा',saveBtn:'जतन करा',save:'जतन',unsave:'जतन केले',copy:'कॉपी',copied:'कॉपी झाले',emptySaved:'अजून काहीही जतन केलेले नाही. कोणत्याही विचारावर "जतन" दाबा.',emptyMine:'तुमचा पहिला विचार वर लिहा.',none:'काहीही सापडले नाही.',del:'काढा',deleted:'विचार काढला',next:'पुढे',prev:'मागे',close:'बंद',more:'पूर्ण वाचा',aboutH:'ॲपविषयी',aboutP:'विचार हे स्वयं-विकासाचे आणि सामान्य ज्ञानाचे छोटे, सहज वाचता येणारे विचार देणारे ॲप आहे. रोज एक विचार वाचा, आवडलेले जतन करा आणि स्वतःचे विचार लिहून ठेवा. तुमचे जतन केलेले विचार फक्त याच उपकरणावर राहतात.',instH:'आयफोनवर ॲप म्हणून जोडा',inst:['हे पान Safari मध्ये उघडा.','खालील शेअर बटण दाबा.','"Add to Home Screen" निवडा आणि "Add" दाबा.'],ver:'आवृत्ती 2.0',based:'आधार',spot:'कसे ओळखावे / स्वतःचा बचाव',books:'पुस्तकांनुसार',note:'या ॲपमधील विचार प्रसिद्ध पुस्तकांतील कल्पनांचा स्वतःच्या शब्दांत केलेला सारांश आहेत. संपूर्ण माहितीसाठी मूळ पुस्तके वाचा. प्रभाव तंत्रांचा वापर प्रामाणिकपणे करा आणि तीच तंत्रे तुमच्यावर वापरली गेल्यास ती ओळखायला शिका.',rights:'सर्व हक्क राखीव.',by:'निर्माते'},
+ hi:{name:'विचार',home:'आज',explore:'खोजें',stash:'संग्रह',about:'जानकारी',today:'आज का विचार',all:'सभी विचार',read:(n,t)=>`${t} में से ${n} विचार पढ़े`,search:'विचार खोजें…',allCats:'सभी',saved:'सहेजे गए',mine:'मेरे विचार',add:'नया विचार जोड़ें',titleP:'शीर्षक',textP:'अपना विचार लिखें',saveBtn:'सहेजें',save:'सहेजें',unsave:'सहेजा गया',copy:'कॉपी',copied:'कॉपी हो गया',emptySaved:'अभी कुछ सहेजा नहीं गया। किसी भी विचार पर "सहेजें" दबाएँ।',emptyMine:'अपना पहला विचार ऊपर लिखें।',none:'कुछ नहीं मिला।',del:'हटाएँ',deleted:'विचार हटाया गया',next:'आगे',prev:'पीछे',close:'बंद',more:'पूरा पढ़ें',aboutH:'ऐप के बारे में',aboutP:'विचार आत्म-विकास और सामान्य ज्ञान के छोटे, आसानी से पढ़े जाने वाले विचार देने वाला ऐप है। रोज़ एक विचार पढ़िए, पसंद आए विचार सहेजिए और अपने विचार लिखकर रखिए। आपके सहेजे गए विचार सिर्फ़ इसी डिवाइस पर रहते हैं।',instH:'आईफ़ोन पर ऐप की तरह जोड़ें',inst:['यह पेज Safari में खोलें।','नीचे शेयर बटन दबाएँ।','"Add to Home Screen" चुनें और "Add" दबाएँ।'],ver:'संस्करण 2.0',based:'आधार',spot:'कैसे पहचानें / ख़ुद को कैसे बचाएँ',books:'किताबों के अनुसार',note:'इस ऐप के विचार प्रसिद्ध किताबों के विचारों का अपने शब्दों में सारांश हैं। पूरी जानकारी के लिए मूल किताबें पढ़िए। प्रभाव के तरीकों का इस्तेमाल ईमानदारी से कीजिए, और जब यही तरीके आप पर आज़माए जाएँ तो उन्हें पहचानना सीखिए।',rights:'सर्वाधिकार सुरक्षित।',by:'निर्माता'},
+ en:{name:'Vichar',home:'Today',explore:'Explore',stash:'Stash',about:'About',today:'Idea of the day',all:'All ideas',read:(n,t)=>`${n} of ${t} ideas read`,search:'Search ideas…',allCats:'All',saved:'Saved',mine:'My ideas',add:'Add an idea',titleP:'Title',textP:'Write your idea',saveBtn:'Save',save:'Save',unsave:'Saved',copy:'Copy',copied:'Copied',emptySaved:'Nothing saved yet. Tap "Save" on any idea.',emptyMine:'Write your first idea above.',none:'No ideas found.',del:'Delete',deleted:'Idea deleted',next:'Next',prev:'Previous',close:'Close',more:'Read',aboutH:'About the app',aboutP:'Vichar gives you short, easy-to-read ideas on self-improvement and general knowledge. Read one idea a day, save the ones you like and keep your own notes. Your saved ideas stay on this device only.',instH:'Add it to your iPhone',inst:['Open this page in Safari.','Tap the Share button at the bottom.','Choose "Add to Home Screen", then tap "Add".'],ver:'Version 2.0',based:'Based on',spot:'How to spot it',books:'By book',note:'Ideas in this app are summaries, in our own words, of concepts from well-known books. Read the original books for the full picture. Use influence honestly, and learn to recognise these techniques when they are used on you.',rights:'All rights reserved.',by:'Created by'}
 };
 const COPYRIGHT='© 2026 Adv. Jayesh R. Tikhe';
 
@@ -158,7 +171,7 @@ const KEY='vichar.v1';
 let S={lang:'mr',saved:[],read:[],mine:[]};
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-let ui={cat:'all',q:'',stashTab:'saved',ctx:[],cur:null};
+let ui={book:'',cat:'all',q:'',stashTab:'saved',ctx:[],cur:null};
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const L=()=>T[S.lang];
@@ -182,6 +195,7 @@ const card=i=>{const c=CATS[i.c].c;return `<article class="card" style="--c:${c}
  <div class="cat">${esc(catName(i.c))}</div>
  <h3 data-act="open" data-id="${esc(i.id)}">${esc(tx(i,'t'))}</h3>
  <p data-act="open" data-id="${esc(i.id)}">${esc(tx(i,'b'))}</p>
+ ${i.src?`<div class="src">${esc(L().based)}: ${esc(i.src)}</div>`:''}
  ${acts(i)}
 </article>`};
 
@@ -201,16 +215,18 @@ function renderHome(){
  <h2 class="sec">${esc(L().all)}</h2>${list(rest,L().none)}`;
 }
 
+const books=()=>{const m={};IDEAS.forEach(i=>{if(i.src)m[i.src]=(m[i.src]||0)+1});return Object.entries(m)};
 function renderExplore(){
  const cats=['all',...Object.keys(CATS).filter(k=>k!=='mine')];
  view.innerHTML=`<input class="search" id="q" type="search" placeholder="${esc(L().search)}" value="${esc(ui.q)}" aria-label="${esc(L().search)}">
  <div class="chips">${cats.map(k=>`<button data-act="cat" data-cat="${k}" aria-pressed="${ui.cat===k}">${esc(k==='all'?L().allCats:catName(k))}</button>`).join('')}</div>
+ <details class="bk" ${ui.book?'open':''}><summary class="sec" style="font-size:17px;cursor:pointer">${esc(L().books)}</summary><div class="blist">${books().map(([b,n])=>`<button data-act="book" data-book="${esc(b)}" aria-pressed="${ui.book===b}">${esc(b)}<span>${n}</span></button>`).join('')}</div></details>
  <div id="res"></div>`;
  drawRes();
 }
 function drawRes(){
  const q=ui.q.trim().toLowerCase();
- const arr=IDEAS.filter(i=>(ui.cat==='all'||i.c===ui.cat)&&(!q||['mr','hi','en'].some(l=>(i.t[l]+' '+i.b[l]+' '+CATS[i.c].n[l]).toLowerCase().includes(q))));
+ const arr=IDEAS.filter(i=>(ui.cat==='all'||i.c===ui.cat)&&(!ui.book||i.src===ui.book)&&(!q||['mr','hi','en'].some(l=>(i.t[l]+' '+i.b[l]+' '+CATS[i.c].n[l]+' '+(i.src||'')).toLowerCase().includes(q))));
  document.getElementById('res').innerHTML=list(arr,L().none);
 }
 
@@ -228,6 +244,7 @@ function renderStash(){
 function renderAbout(){
  view.innerHTML=`<section class="about"><h2>${esc(L().aboutH)}</h2><p>${esc(L().aboutP)}</p>
  <div class="box"><strong>${esc(L().instH)}</strong><ol>${L().inst.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
+ <div class="box">${esc(L().note)}<div class="blist" style="margin-top:10px">${books().map(([b,n])=>`<button data-act="gobook" data-book="${esc(b)}">${esc(b)}<span>${n}</span></button>`).join('')}</div></div>
  <div class="box">${esc(L().by)}: <strong>Adv. Jayesh R. Tikhe</strong><br>${esc(L().ver)}</div>
  <div class="copy"><b>${COPYRIGHT}</b>${esc(L().rights)}</div></section>`;
 }
@@ -253,7 +270,7 @@ function openSheet(id){
  if(!S.read.includes(id)&&!i.own){S.read.push(id);persist()}
  const k=ui.ctx.indexOf(id);
  box.innerHTML=`<div class="top" style="background:${CATS[i.c].c}"><div class="k"><span>${esc(catName(i.c))}</span><button data-act="close">${esc(L().close)}</button></div><h2>${esc(tx(i,'t'))}</h2></div>
- <div class="body">${esc(tx(i,'b'))}</div>${acts(i,true)}
+ <div class="body">${esc(tx(i,'b'))}</div>${i.d?`<div class="def"><b>${esc(L().spot)}</b><p>${esc(i.d[S.lang])}</p></div>`:''}${i.src?`<div class="src">${esc(L().based)}: ${esc(i.src)}</div>`:''}${acts(i,true)}
  ${k>-1&&ui.ctx.length>1?`<div class="nav"><button data-act="go" data-d="-1">${esc(L().prev)}</button><button data-act="go" data-d="1">${esc(L().next)}</button></div>`:''}`;
  sheet.classList.add('open');document.body.style.overflow='hidden';
 }
@@ -276,6 +293,8 @@ document.addEventListener('click',e=>{
  else if(a==='copy')copyIdea(byId(id));
  else if(a==='del'){S.mine=S.mine.filter(x=>x.id!==id);S.saved=S.saved.filter(x=>x!==id);persist();if(ui.cur)closeSheet();else renderStash();toast(L().deleted)}
  else if(a==='cat'){ui.cat=b.dataset.cat;renderExplore()}
+ else if(a==='book'){ui.book=ui.book===b.dataset.book?'':b.dataset.book;renderExplore()}
+ else if(a==='gobook'){ui.book=b.dataset.book;ui.cat='all';location.hash='explore'}
  else if(a==='st'){ui.stashTab=b.dataset.v;renderStash()}
  else if(a==='go'){const k=ui.ctx.indexOf(ui.cur),n=ui.ctx.length;openSheet(ui.ctx[(k+Number(b.dataset.d)+n)%n]);box.scrollTop=0}
 });
