@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vichar</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Vichar">
+<meta name="theme-color" content="#0f4c5c">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADK0lEQVR4Xu3c0Y3UWBRF0Wo0/5AXPRlABoRDBoSAyIsQ+LA0YqBL8gFMnXu11n9Lz+Xb289ldz+9fn53g5e88rFwj+HAcJBTDpSDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzk/sl/pMjXz5+KVnPHm3/f9y/yRU8T/0ntiJn42bgpmbfnGDoZt9u8lU8qx9yx+MGUhIwpx5rJGJSQGcOxaTIOI45oxnDwEAOGY8Qv2S/oP6724ej/BH9H+dG1DwcPZDi4q3o4yqv7RzQfY/Vw8FiGg5mXFR5LOVAOcsrBXbPfBPufD2+LzvPHL0WL+VUrhqNqLA7HkoaPiMsKizekhdn4T/PaTlAOFpeDy8wvR/Omr3ltJ8wfDi6z4lb2+AWt2v0Nb8ZhxXAcVpyPKi4ruFshpxwoBznlQDnIKQfKQU45UA5yyoFykFvy4K3wX7A1/4X0SRsuK4WTcbuVrioyfjg6J+PQvLYzxg8H1zEc7L1bad73Na/tjA3l6DwHnauKLLmVXXAmCm0oBxcxHOzdkHId5UA5yCkHykFOObhryZdghc8/F3wvt6EchZOx4Hn97TZ/ODon49C8tjM2lIOLGA723so27/ua13bGhnJ0noPOVUWW3MouOBOFNpSDixgO9m5IuY5yoBzklAPlIKcc3LXkS7DC558LvpfbUI7CyVjwvN77HNfqnNrzNpSDixgO9t7KNu/7mtd2xoZydJ6DzlVFltzKLjgThTaUg4sYDvZuSLmOcqAc5JQD5SCnHCgHOeVgZjmmvw9xRvMxKgczy8FjtZejubq/r/zo2odjx5u6LyqfjA0vGHOdAeVYGY/+bEwqx4hP86Qpx/L0+vndyUMqMfqNwCljcZhxWfnerM939MrnleN7Iyoyd5pnDweXmndZ4a8xHNxlODAc5JQD5SCnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+Ug9w07InnehIKRcwAAAABJRU5ErkJggg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b181c);--ink:light-dark(#10232a,#e8f1f2);--mute:light-dark(#566a70,#9fb3b8);--card:light-dark(#f2f7f8,#132a31);--line:light-dark(#dbe6e9,#20404a);--brand:light-dark(#0f4c5c,#5fb3c4);--acc:#ff6b4a;--tab:light-dark(#ffffffee,#0b181cee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{line-height:1.15;margin:0}
+.app{max-width:560px;margin:0 auto;padding:0 16px calc(96px + env(safe-area-inset-bottom));padding-top:env(safe-area-inset-top)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px}
+.logo b{width:38px;height:38px;border-radius:11px;background:#0f4c5c;display:grid;place-items:center}
+.logo h1{font-size:26px;font-weight:800;color:var(--brand)}
+.langs{display:flex;background:var(--card);border-radius:999px;padding:3px}
+.langs button{padding:6px 12px;min-height:36px;border-radius:999px;font-size:15px;font-weight:600;color:var(--mute)}
+.langs button[aria-pressed=true]{background:#0f4c5c;color:#fff}
+</style>
+<header>
+  <div class="logo"><b><svg width="20" height="24" viewBox="0 0 20 24"><rect x="1" y="1" width="18" height="22" rx="3" fill="#fff"/><rect x="4" y="5" width="12" height="2.4" rx="1.2" fill="#ff6b4a"/><rect x="4" y="10" width="12" height="1.8" rx=".9" fill="#0f4c5c"/><rect x="4" y="14" width="12" height="1.8" rx=".9" fill="#0f4c5c"/><rect x="4" y="18" width="8" height="1.8" rx=".9" fill="#0f4c5c"/></svg></b><h1 id="appName">विचार</h1></div>
+  <div class="langs" role="group" aria-label="Language">
+    <button data-lang="mr" aria-pressed="true">मराठी</button>
+    <button data-lang="hi" aria-pressed="false">हिंदी</button>
+    <button data-lang="en" aria-pressed="false">English</button>
+  </div>
+</header>
+
+<style>
+.hero{border-radius:24px;color:#fff;padding:22px 22px 18px;min-height:46vh;display:flex;flex-direction:column;gap:12px;margin:6px 0 8px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:#ffffff14}
+.hero .k{font-size:15px;font-weight:600;opacity:.85;display:flex;justify-content:space-between;gap:8px}
+.hero h2{font-size:clamp(30px,8vw,40px);font-weight:800;line-height:1.08}
+.hero p{margin:0;font-size:18px;opacity:.95;flex:1}
+.hero .row{display:flex;gap:8px;position:relative;z-index:1}
+.hero .row button{background:#ffffff22;color:#fff;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600}
+.hero .row button[aria-pressed=true]{background:#fff;color:#10232a}
+.prog{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute);margin:6px 2px 18px}
+.prog i{flex:1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog i s{display:block;height:100%;background:var(--acc);text-decoration:none}
+.sec{font-size:22px;font-weight:800;margin:6px 0 12px}
+.list{display:grid;gap:12px}
+.card{background:var(--card);border-radius:18px;padding:16px 16px 10px;border-left:6px solid var(--c)}
+.card .cat{font-size:14px;font-weight:600;color:var(--c2)}
+.card h3{font-size:20px;font-weight:800;margin:2px 0 4px;cursor:pointer}
+.card p{margin:0;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.acts{display:flex;gap:4px;margin-top:6px;align-items:center}
+.acts button{display:flex;align-items:center;gap:6px;padding:6px 10px;min-height:44px;border-radius:12px;font-size:15px;font-weight:600;color:var(--brand)}
+.acts button[aria-pressed=true]{color:var(--acc)}
+.acts .dot{margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.acts .dot.on{background:transparent}
+.empty{color:var(--mute);background:var(--card);border-radius:18px;padding:22px;text-align:center}
+</style>
+<main id="view"></main>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--tab);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs nav{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;font-size:13px;font-weight:600;color:var(--mute);text-decoration:none;min-height:56px}
+.tabs a[aria-current=page]{color:var(--brand)}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<div class="tabs"><nav>
+  <a href="#home" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="home">आज</span></a>
+  <a href="#explore" data-tab="explore"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span data-t="explore">शोधा</span></a>
+  <a href="#stash" data-tab="stash"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-t="stash">संग्रह</span></a>
+  <a href="#about" data-tab="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span data-t="about">माहिती</span></a>
+</nav></div>
+
+<style>
+.sheet{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.open{display:flex}
+.sheet .box{background:var(--bg);width:100%;max-width:560px;border-radius:24px 24px 0 0;max-height:92vh;overflow:auto;padding:0 0 calc(16px + env(safe-area-inset-bottom))}
+.sheet .top{color:#fff;padding:22px 20px 24px;border-radius:24px 24px 0 0}
+.sheet .top .k{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px}
+.sheet .top .k button{color:#fff;background:#ffffff22;border-radius:999px;padding:6px 14px;min-height:40px;font-weight:600}
+.sheet h2{font-size:clamp(28px,7.5vw,36px);font-weight:800;margin-top:12px}
+.sheet .body{padding:18px 20px 6px;font-size:19px}
+.sheet .acts{padding:0 14px}
+.sheet .nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 20px 0}
+.sheet .nav button{background:var(--card);border-radius:14px;min-height:48px;font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#10232a;color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:10}
+.toast.on{opacity:1}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="box" id="sheetBox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+</div>
+
+<style>
+.search{width:100%;font-size:17px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-height:48px;margin-bottom:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.chips button{flex:none;padding:8px 14px;min-height:42px;border-radius:999px;background:var(--card);font-weight:600;font-size:15px;border:2px solid transparent}
+.chips button[aria-pressed=true]{border-color:var(--brand);color:var(--brand)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:14px;padding:4px;margin-bottom:14px}
+.seg button{min-height:42px;border-radius:11px;font-weight:600;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--brand)}
+form.add{display:grid;gap:8px;background:var(--card);padding:14px;border-radius:18px;margin-bottom:14px}
+form.add input,form.add textarea{font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+form.add textarea{min-height:90px;resize:vertical}
+form.add button{background:#0f4c5c;color:#fff;border-radius:12px;min-height:46px;font-weight:600}
+.about h2{font-size:30px;font-weight:800;margin:10px 0 8px;color:var(--brand)}
+.about p{margin:0 0 14px}
+.about .box{background:var(--card);border-radius:18px;padding:16px 18px;margin-bottom:12px}
+.about ol{margin:6px 0 0;padding-left:22px}
+.about .copy{text-align:center;color:var(--mute);font-size:15px;margin-top:22px}
+.about .copy b{display:block;color:var(--ink);font-size:17px}
+</style>
+
+<script src="ideas.js"></script>
+<script>
+{
+const ICON_BOOK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+const ICON_BOOK_ON='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+const ICON_COPY='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>';
+const ICON_DEL='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
+
+const CATS={
+ habits:{c:'#0f4c5c',n:{mr:'सवयी',hi:'आदतें',en:'Habits'}},
+ focus:{c:'#33409a',n:{mr:'एकाग्रता',hi:'एकाग्रता',en:'Focus'}},
+ mindset:{c:'#a23b3e',n:{mr:'मानसिकता',hi:'मानसिकता',en:'Mindset'}},
+ health:{c:'#2d6a4f',n:{mr:'आरोग्य',hi:'स्वास्थ्य',en:'Health'}},
+ money:{c:'#875700',n:{mr:'पैसा',hi:'पैसा',en:'Money'}},
+ talk:{c:'#6b2d5c',n:{mr:'संवाद',hi:'संवाद',en:'Communication'}},
+ mine:{c:'#ff6b4a',n:{mr:'माझे विचार',hi:'मेरे विचार',en:'My ideas'}}
+};
+
+IDEAS.sort((a,b)=>Object.keys(CATS).indexOf(a.c)-Object.keys(CATS).indexOf(b.c));
+
+const T={
+ mr:{name:'विचार',home:'आज',explore:'शोधा',stash:'संग्रह',about:'माहिती',today:'आजचा विचार',all:'सर्व विचार',read:(n,t)=>`${t} पैकी ${n} विचार वाचले`,search:'विचार शोधा…',allCats:'सर्व',saved:'जतन केलेले',mine:'माझे विचार',add:'नवीन विचार जोडा',titleP:'शीर्षक',textP:'तुमचा विचार लिहा',saveBtn:'जतन करा',save:'जतन',unsave:'जतन केले',copy:'कॉपी',copied:'कॉपी झाले',emptySaved:'अजून काहीही जतन केलेले नाही. कोणत्याही विचारावर "जतन" दाबा.',emptyMine:'तुमचा पहिला विचार वर लिहा.',none:'काहीही सापडले नाही.',del:'काढा',deleted:'विचार काढला',next:'पुढे',prev:'मागे',close:'बंद',more:'पूर्ण वाचा',aboutH:'ॲपविषयी',aboutP:'विचार हे स्वयं-विकासाचे आणि सामान्य ज्ञानाचे छोटे, सहज वाचता येणारे विचार देणारे ॲप आहे. रोज एक विचार वाचा, आवडलेले जतन करा आणि स्वतःचे विचार लिहून ठेवा. तुमचे जतन केलेले विचार फक्त याच उपकरणावर राहतात.',instH:'आयफोनवर ॲप म्हणून जोडा',inst:['हे पान Safari मध्ये उघडा.','खालील शेअर बटण दाबा.','"Add to Home Screen" निवडा आणि "Add" दाबा.'],ver:'आवृत्ती 1.0',rights:'सर्व हक्क राखीव.',by:'निर्माते'},
+ hi:{name:'विचार',home:'आज',explore:'खोजें',stash:'संग्रह',about:'जानकारी',today:'आज का विचार',all:'सभी विचार',read:(n,t)=>`${t} में से ${n} विचार पढ़े`,search:'विचार खोजें…',allCats:'सभी',saved:'सहेजे गए',mine:'मेरे विचार',add:'नया विचार जोड़ें',titleP:'शीर्षक',textP:'अपना विचार लिखें',saveBtn:'सहेजें',save:'सहेजें',unsave:'सहेजा गया',copy:'कॉपी',copied:'कॉपी हो गया',emptySaved:'अभी कुछ सहेजा नहीं गया। किसी भी विचार पर "सहेजें" दबाएँ।',emptyMine:'अपना पहला विचार ऊपर लिखें।',none:'कुछ नहीं मिला।',del:'हटाएँ',deleted:'विचार हटाया गया',next:'आगे',prev:'पीछे',close:'बंद',more:'पूरा पढ़ें',aboutH:'ऐप के बारे में',aboutP:'विचार आत्म-विकास और सामान्य ज्ञान के छोटे, आसानी से पढ़े जाने वाले विचार देने वाला ऐप है। रोज़ एक विचार पढ़िए, पसंद आए विचार सहेजिए और अपने विचार लिखकर रखिए। आपके सहेजे गए विचार सिर्फ़ इसी डिवाइस पर रहते हैं।',instH:'आईफ़ोन पर ऐप की तरह जोड़ें',inst:['यह पेज Safari में खोलें।','नीचे शेयर बटन दबाएँ।','"Add to Home Screen" चुनें और "Add" दबाएँ।'],ver:'संस्करण 1.0',rights:'सर्वाधिकार सुरक्षित।',by:'निर्माता'},
+ en:{name:'Vichar',home:'Today',explore:'Explore',stash:'Stash',about:'About',today:'Idea of the day',all:'All ideas',read:(n,t)=>`${n} of ${t} ideas read`,search:'Search ideas…',allCats:'All',saved:'Saved',mine:'My ideas',add:'Add an idea',titleP:'Title',textP:'Write your idea',saveBtn:'Save',save:'Save',unsave:'Saved',copy:'Copy',copied:'Copied',emptySaved:'Nothing saved yet. Tap "Save" on any idea.',emptyMine:'Write your first idea above.',none:'No ideas found.',del:'Delete',deleted:'Idea deleted',next:'Next',prev:'Previous',close:'Close',more:'Read',aboutH:'About the app',aboutP:'Vichar gives you short, easy-to-read ideas on self-improvement and general knowledge. Read one idea a day, save the ones you like and keep your own notes. Your saved ideas stay on this device only.',instH:'Add it to your iPhone',inst:['Open this page in Safari.','Tap the Share button at the bottom.','Choose "Add to Home Screen", then tap "Add".'],ver:'Version 1.0',rights:'All rights reserved.',by:'Created by'}
+};
+const COPYRIGHT='© 2026 Adv. Jayesh R. Tikhe';
+
+const KEY='vichar.v1';
+let S={lang:'mr',saved:[],read:[],mine:[]};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let ui={cat:'all',q:'',stashTab:'saved',ctx:[],cur:null};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=()=>T[S.lang];
+const all=()=>IDEAS.concat(S.mine);
+const byId=id=>all().find(i=>i.id===id);
+const tx=(i,k)=>i.own?i[k]:i[k][S.lang];
+const catName=c=>CATS[c].n[S.lang];
+const isSaved=id=>S.saved.includes(id);
+const view=document.getElementById('view');
+
+const todayIdea=()=>{const d=new Date();const n=Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/864e5);return IDEAS[n%IDEAS.length]};
+
+const acts=(i,dark)=>`<div class="acts">
+ <button data-act="save" data-id="${esc(i.id)}" aria-pressed="${isSaved(i.id)}">${isSaved(i.id)?ICON_BOOK_ON:ICON_BOOK}<span>${isSaved(i.id)?L().unsave:L().save}</span></button>
+ <button data-act="copy" data-id="${esc(i.id)}">${ICON_COPY}<span>${L().copy}</span></button>
+ ${i.own?`<button data-act="del" data-id="${esc(i.id)}">${ICON_DEL}<span>${L().del}</span></button>`:''}
+ ${dark||i.own?'':`<span class="dot ${S.read.includes(i.id)?'on':''}" title="new"></span>`}
+</div>`;
+
+const card=i=>{const c=CATS[i.c].c;return `<article class="card" style="--c:${c};--c2:${i.c==='mine'?'var(--acc)':'var(--brand)'}">
+ <div class="cat">${esc(catName(i.c))}</div>
+ <h3 data-act="open" data-id="${esc(i.id)}">${esc(tx(i,'t'))}</h3>
+ <p data-act="open" data-id="${esc(i.id)}">${esc(tx(i,'b'))}</p>
+ ${acts(i)}
+</article>`};
+
+const list=(arr,emptyMsg)=>{ui.ctx=arr.map(i=>i.id);return arr.length?`<div class="list">${arr.map(card).join('')}</div>`:`<div class="empty">${esc(emptyMsg)}</div>`};
+
+function renderHome(){
+ const d0=todayIdea();if(!S.read.includes(d0.id)){S.read.push(d0.id);persist()}
+ const d=d0,c=CATS[d.c].c,n=IDEAS.filter(i=>S.read.includes(i.id)).length;
+ const pct=Math.round(n/IDEAS.length*100);
+ const rest=IDEAS.filter(i=>i.id!==d.id);
+ view.innerHTML=`<section class="hero" style="background:${c}">
+  <div class="k"><span>${esc(L().today)}</span><span>${esc(catName(d.c))}</span></div>
+  <h2>${esc(tx(d,'t'))}</h2><p>${esc(tx(d,'b'))}</p>
+  <div class="row"><button data-act="save" data-id="${d.id}" aria-pressed="${isSaved(d.id)}">${isSaved(d.id)?L().unsave:L().save}</button><button data-act="copy" data-id="${d.id}">${L().copy}</button></div>
+ </section>
+ <div class="prog"><span>${esc(L().read(n,IDEAS.length))}</span><i><s style="width:${pct}%"></s></i></div>
+ <h2 class="sec">${esc(L().all)}</h2>${list(rest,L().none)}`;
+}
+
+function renderExplore(){
+ const cats=['all',...Object.keys(CATS).filter(k=>k!=='mine')];
+ view.innerHTML=`<input class="search" id="q" type="search" placeholder="${esc(L().search)}" value="${esc(ui.q)}" aria-label="${esc(L().search)}">
+ <div class="chips">${cats.map(k=>`<button data-act="cat" data-cat="${k}" aria-pressed="${ui.cat===k}">${esc(k==='all'?L().allCats:catName(k))}</button>`).join('')}</div>
+ <div id="res"></div>`;
+ drawRes();
+}
+function drawRes(){
+ const q=ui.q.trim().toLowerCase();
+ const arr=IDEAS.filter(i=>(ui.cat==='all'||i.c===ui.cat)&&(!q||['mr','hi','en'].some(l=>(i.t[l]+' '+i.b[l]+' '+CATS[i.c].n[l]).toLowerCase().includes(q))));
+ document.getElementById('res').innerHTML=list(arr,L().none);
+}
+
+function renderStash(){
+ const tab=ui.stashTab;
+ let body;
+ if(tab==='saved') body=list(S.saved.map(byId).filter(Boolean),L().emptySaved);
+ else body=`<form class="add" id="addForm"><strong>${esc(L().add)}</strong>
+   <input id="nt" maxlength="120" placeholder="${esc(L().titleP)}" required>
+   <textarea id="nb" maxlength="1200" placeholder="${esc(L().textP)}" required></textarea>
+   <button type="submit">${esc(L().saveBtn)}</button></form>${list(S.mine.slice().reverse(),L().emptyMine)}`;
+ view.innerHTML=`<div class="seg"><button data-act="st" data-v="saved" aria-pressed="${tab==='saved'}">${esc(L().saved)} (${S.saved.length})</button><button data-act="st" data-v="mine" aria-pressed="${tab==='mine'}">${esc(L().mine)} (${S.mine.length})</button></div>${body}`;
+}
+
+function renderAbout(){
+ view.innerHTML=`<section class="about"><h2>${esc(L().aboutH)}</h2><p>${esc(L().aboutP)}</p>
+ <div class="box"><strong>${esc(L().instH)}</strong><ol>${L().inst.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
+ <div class="box">${esc(L().by)}: <strong>Adv. Jayesh R. Tikhe</strong><br>${esc(L().ver)}</div>
+ <div class="copy"><b>${COPYRIGHT}</b>${esc(L().rights)}</div></section>`;
+}
+
+const ROUTES={home:renderHome,explore:renderExplore,stash:renderStash,about:renderAbout};
+const route=()=>{const h=location.hash.slice(1);return ROUTES[h]?h:'home'};
+function render(){
+ const r=route();
+ document.documentElement.lang=S.lang;
+ document.getElementById('appName').textContent=L().name;
+ document.title=T.en.name;
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
+ document.querySelectorAll('[data-t]').forEach(s=>s.textContent=L()[s.dataset.t]);
+ document.querySelectorAll('[data-tab]').forEach(a=>a.dataset.tab===r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ ROUTES[r]();
+ if(ui.cur)openSheet(ui.cur);
+}
+
+const sheet=document.getElementById('sheet'),box=document.getElementById('sheetBox');
+function openSheet(id){
+ const i=byId(id);if(!i){closeSheet();return}
+ ui.cur=id;
+ if(!S.read.includes(id)&&!i.own){S.read.push(id);persist()}
+ const k=ui.ctx.indexOf(id);
+ box.innerHTML=`<div class="top" style="background:${CATS[i.c].c}"><div class="k"><span>${esc(catName(i.c))}</span><button data-act="close">${esc(L().close)}</button></div><h2>${esc(tx(i,'t'))}</h2></div>
+ <div class="body">${esc(tx(i,'b'))}</div>${acts(i,true)}
+ ${k>-1&&ui.ctx.length>1?`<div class="nav"><button data-act="go" data-d="-1">${esc(L().prev)}</button><button data-act="go" data-d="1">${esc(L().next)}</button></div>`:''}`;
+ sheet.classList.add('open');document.body.style.overflow='hidden';
+}
+function closeSheet(){ui.cur=null;sheet.classList.remove('open');document.body.style.overflow='';const r=route();if(r==='home'||r==='explore'||r==='stash'){const y=scrollY;ROUTES[r]();scrollTo(0,y)}}
+
+let tt;const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)};
+async function copyIdea(i){
+ const txt=`${tx(i,'t')}\n\n${tx(i,'b')}\n\n— ${L().name} · ${COPYRIGHT}`;
+ try{await navigator.clipboard.writeText(txt)}catch(e){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}
+ toast(L().copied);
+}
+
+document.addEventListener('click',e=>{
+ const lb=e.target.closest('[data-lang]');if(lb){S.lang=lb.dataset.lang;persist();render();return}
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const a=b.dataset.act,id=b.dataset.id;
+ if(a==='open')openSheet(id);
+ else if(a==='close')closeSheet();
+ else if(a==='save'){S.saved=isSaved(id)?S.saved.filter(x=>x!==id):[...S.saved,id];persist();const y=scrollY;const cur=ui.cur;ui.cur=null;ROUTES[route()]();scrollTo(0,y);if(cur)openSheet(cur);if(isSaved(id))toast(L().unsave)}
+ else if(a==='copy')copyIdea(byId(id));
+ else if(a==='del'){S.mine=S.mine.filter(x=>x.id!==id);S.saved=S.saved.filter(x=>x!==id);persist();if(ui.cur)closeSheet();else renderStash();toast(L().deleted)}
+ else if(a==='cat'){ui.cat=b.dataset.cat;renderExplore()}
+ else if(a==='st'){ui.stashTab=b.dataset.v;renderStash()}
+ else if(a==='go'){const k=ui.ctx.indexOf(ui.cur),n=ui.ctx.length;openSheet(ui.ctx[(k+Number(b.dataset.d)+n)%n]);box.scrollTop=0}
+});
+sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
+document.addEventListener('keydown',e=>{if(!ui.cur)return;if(e.key==='Escape')closeSheet();if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const k=ui.ctx.indexOf(ui.cur),n=ui.ctx.length;if(k>-1)openSheet(ui.ctx[(k+(e.key==='ArrowRight'?1:-1)+n)%n])}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){ui.q=e.target.value;drawRes()}});
+document.addEventListener('submit',e=>{if(e.target.id!=='addForm')return;e.preventDefault();
+ const t=document.getElementById('nt').value.trim(),bd=document.getElementById('nb').value.trim();if(!t||!bd)return;
+ S.mine.push({id:'u'+Date.now(),c:'mine',own:true,t,b:bd});persist();renderStash()});
+addEventListener('hashchange',()=>{ui.cur=null;sheet.classList.remove('open');document.body.style.overflow='';render();scrollTo(0,0)});
+render();
+}
+</script>
+</body>
+</html>
